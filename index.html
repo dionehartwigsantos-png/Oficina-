@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oficina agrícola</title>
+<meta name="description" content="Controle de manutenção de tratores, implementos e ferramentas da Granja Chaves e C. Redondo, com código de barras, pendências e estoque de peças.">
+<meta name="theme-color" content="#011530">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+
+<!-- Telas de entrada (login, cadastro, recuperação de senha, acesso pendente) -->
+<div id="auth" hidden></div>
+
+<!-- Aplicativo -->
+<div id="app" hidden>
+  <main>
+    <header class="brand">
+      <img src="img/logo.png" alt="Logotipo da Granja Chaves e C. Redondo">
+      <div class="brand-text"><b>Granja Chaves &amp; C. Redondo</b><span>Oficina · Arroz e soja</span></div>
+      <div class="brand-tools">
+        <button class="tbtn" id="themebtn" type="button" data-act="theme">Tema: automático</button>
+        <button class="tbtn" type="button" data-act="logout">Sair</button>
+      </div>
+    </header>
+    <div id="notice" hidden class="notice"></div>
+    <div id="view"></div>
+  </main>
+  <nav aria-label="Seções"><div class="navin" id="nav"></div></nav>
+</div>
+
+<div id="detail" class="sheet" hidden><div class="panel" id="detailpanel"></div></div>
+<div id="form" class="sheet" hidden><div class="panel" id="formpanel"></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Bibliotecas (versões fixas) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Configuração gerada pelo build (build.mjs) -->
+<script src="config.js"></script>
+
+<!-- Código do app (a ordem importa: os arquivos compartilham o mesmo escopo) -->
+<script src="js/01-util.js"></script>
+<script src="js/02-estado.js"></script>
+<script src="js/03-supabase.js"></script>
+<script src="js/10-abas.js"></script>
+<script src="js/20-detalhe.js"></script>
+<script src="js/30-formularios.js"></script>
+<script src="js/40-escanear.js"></script>
+<script src="js/50-eventos.js"></script>
+<script src="js/60-relatorio.js"></script>
+<script src="js/70-acesso.js"></script>
+<script src="js/99-main.js"></script>
+</body>
+</html>
